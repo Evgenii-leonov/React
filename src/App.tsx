@@ -11,6 +11,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css';
 import  AppBar  from './AppBar.tsx';
+import { MenuItem } from '@mui/material';
 
 
 
@@ -20,6 +21,7 @@ function App() {
 
   return (
     <>
+    
       <AppBar />
       <div>
         <a href="https://vite.dev" target="_blank">
@@ -37,6 +39,7 @@ function App() {
         </p>
       </div>
       <p className="read-the-docs">Click on the Vite and React logos to learn more</p>
+   
     </>
   )
 }

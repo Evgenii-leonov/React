@@ -8,7 +8,9 @@ import MenuIcon from '@mui/icons-material/Menu';
 import { Avatar, Stack, Tooltip } from '@mui/material';
 
 const ButtonAppBar = () => {
+ 
   return (
+    
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="static">
         <Toolbar>
@@ -34,6 +36,7 @@ const ButtonAppBar = () => {
           <Tooltip title="User">
           <Avatar src='' />
           </Tooltip>
+    
         </Toolbar>
       </AppBar>
     </Box>
