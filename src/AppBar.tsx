@@ -6,13 +6,24 @@ import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Avatar, Stack, Tooltip } from '@mui/material';
+import { ThemeToggle } from '../ThemeToggle';
+import { ThemeProvider, createTheme, useColorScheme } from '@mui/material/styles';
 
-const ButtonAppBar = () => {
- 
+function MyApp() {
+  const { mode, setMode } = useColorScheme();
+  if (!mode) {
+    return null;
+  }
+
+  const SwitcherHandler = (theme: string) => {
+    setMode(theme as 'light' | 'dark')
+  };
+
   return (
-    
     <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
+      <AppBar 
+        position="static" 
+      >
         <Toolbar>
           <IconButton
             size="large"
@@ -31,15 +42,29 @@ const ButtonAppBar = () => {
             About
           </Typography>
           </Stack>
-          
+
+           <ThemeToggle onClick={SwitcherHandler}/>
+
           <Button color="inherit">Login</Button>
           <Tooltip title="User">
           <Avatar src='' />
           </Tooltip>
-    
         </Toolbar>
       </AppBar>
     </Box>
+  ) 
+}
+
+const theme = createTheme({
+  colorSchemes: {
+    dark: true,
+  },
+});
+
+export default function ToggleColorMode() {
+  return (
+    <ThemeProvider theme={theme}>
+      <MyApp />
+    </ThemeProvider>
   );
 }
-export default ButtonAppBar;
